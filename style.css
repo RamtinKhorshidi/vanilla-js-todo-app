@@ -1,0 +1,115 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    background-color: #f4f7f6;
+    /* CHANGE 1: Prevent horizontal scroll on mobile */
+    margin: 0;
+    padding: 10px;
+    /* Add a little padding to the body edge */
+}
+
+.container {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+    /* CHANGE 2: THE RESPONSIVE FIX */
+    /* OLD: width: 400px; */
+    width: 100%;
+    /* Take up available space */
+    max-width: 400px;
+    /* But stop growing once you hit 400px */
+
+    margin-top: 20px;
+    /* Reduced top margin for mobile */
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+li:hover {
+    background: #f9f9f9;
+}
+
+.button-group {
+    display: flex;
+    gap: 5px;
+}
+
+/* INPUT GROUP DEFAULT (Desktop) */
+.input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#todoInput {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Update your #dateInput style */
+#dateInput {
+    padding: 10px;
+    /* Increased padding for better touch targets on mobile */
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+
+    /* CHANGE: Make it fill the width on mobile so text fits */
+    width: 100%;
+    min-width: 130px;
+    /* Minimum width for desktop */
+
+    /* Optional: Make the placeholder text grey */
+    color: #333;
+}
+
+button {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* CHANGE 3: MOBILE LAYOUT (Media Query) */
+/* This tells the browser: "If the screen is smaller than 480px, apply these rules" */
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem;
+        /* Less padding inside the box */
+    }
+
+    .input-group {
+        flex-direction: column;
+        /* Stack inputs vertically instead of side-by-side */
+    }
+
+    #todoInput,
+    #dateInput,
+    #addBtn {
+        width: 100%;
+        /* Make them full width */
+        box-sizing: border-box;
+        /* Ensures padding doesn't break the width */
+    }
+}

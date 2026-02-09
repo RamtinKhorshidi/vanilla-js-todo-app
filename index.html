@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Professional To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container" id="authContainer">
+      <h2>Welcome</h2>
+      <input type="email" id="emailInput" placeholder="Email" />
+      <input type="password" id="passwordInput" placeholder="Password" />
+
+      <div class="button-group">
+        <button id="loginBtn">Log In</button>
+        <button id="signupBtn" style="background-color: #4caf50">
+          Sign Up
+        </button>
+      </div>
+      <p id="authError" style="color: red; text-align: center"></p>
+    </div>
+
+    <div class="container" id="todoContainer" style="display: none">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <h2>My Tasks</h2>
+        <button
+          id="logoutBtn"
+          style="background-color: #666; font-size: 0.8rem"
+        >
+          Logout
+        </button>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="todoInput" placeholder="Add a new task..." />
+
+        <input
+          type="text"
+          id="dateInput"
+          placeholder="Set Due Date..."
+          onfocus="(this.type='datetime-local')"
+          onblur="(this.value ? this.type='datetime-local' : this.type='text')"
+        />
+
+        <button id="addBtn">Add</button>
+      </div>
+
+      <ul id="todoList"></ul>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
